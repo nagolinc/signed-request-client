@@ -92,3 +92,13 @@ void(async()=>{
   $('url').value=target;await start(target,entry.token,entry);
  }catch{}
 })();
+viewer.addEventListener('load',()=>{
+ if(viewer.hidden||!session)return;
+ try{
+  const page=new URL(viewer.contentWindow.location.href);
+  if(page.origin===location.origin&&page.pathname.startsWith(base.pathname)&&page.pathname!==launch.pathname){
+   const title=viewer.contentDocument.title.trim();
+   if(title)document.title=title;
+  }
+ }catch{}
+});
