@@ -1,11 +1,13 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; connect-src https:; media-src blob:; base-uri 'none'; form-action 'none'"><title>Private App Client</title><link rel="stylesheet" href="style.css"><script type="module" src="app.js"></script>
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; connect-src https:; frame-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Private App Client</title>
+<link rel="stylesheet" href="./style.css"><script type="module" src="./main.js"></script>
 <main><h1>Private App Client</h1><p id="status" role="status">Connect to your private app.</p>
-<form id="login"><label>Private app URL<input id="url" type="url" autocomplete="off" autocapitalize="none" required></label><label>Passphrase<input id="pass" type="password" autocomplete="current-password" required></label><label><input id="remember" type="checkbox"> Remember this browser</label><button>Connect</button></form>
-<form id="music" hidden><label>Describe the music<input id="prompt" required maxlength="1000"></label><label>Lyrics (optional)<textarea id="lyrics" rows="4" maxlength="5000"></textarea></label><label>Length in seconds<input id="seconds" type="number" min="5" max="180" value="15" required></label><button>Generate song</button></form>
-<audio id="player" controls hidden></audio><button id="lock" type="button" hidden>Disconnect</button><button id="forget" type="button" hidden>Forget this browser</button></main></html>
-
-
-
-
-
+<form id="login"><label>Private app URL<input id="url" type="url" required autocomplete="off"></label><label>Passphrase<input id="pass" type="password" required autocomplete="current-password"></label><label><input id="remember" type="checkbox"> Remember this browser</label><button>Connect</button></form>
+<button id="lock" hidden>Disconnect</button>
+<button id="forget" hidden>Forget this browser</button><iframe id="viewer" title="Private app" hidden allow="autoplay"></iframe>
+</main></html>
 
