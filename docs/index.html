@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="no-referrer"><title>Signed Request Client</title><link rel="stylesheet" href="style.css"><script defer src="client.js"></script></head>
+<body><main><h1>Signed Request Client</h1><p>Test preview. This build does not submit commands. Use disposable test keys and passphrases only. Do not enroll a key generated here.</p>
+<label>Unlock passphrase <input id="pass" type="password" autocomplete="off" maxlength="256"></label>
+<button id="create">Create a disposable test key file</button>
+<label>Open a disposable test key file <input id="file" type="file" accept=".json,application/json"></label>
+<button id="unlock">Unlock key file</button>
+<label>Test public key <textarea id="public" readonly rows="3"></textarea></label>
+<label>Device ID (from the device you trust) <input id="device" maxlength="64" autocapitalize="none" spellcheck="false"></label>
+<label>Fresh device challenge <input id="challenge" maxlength="64" autocapitalize="none" spellcheck="false"></label>
+<label>Style <textarea id="style" maxlength="1000" rows="2"></textarea></label>
+<label>Lyrics <textarea id="lyrics" maxlength="5000" rows="4"></textarea></label>
+<label>Seconds <input id="seconds" type="number" min="5" max="180" value="30"></label>
+<button id="sign">Sign these exact fields</button>
+<label>Signed request <textarea id="packet" readonly rows="3"></textarea></label><p id="status" role="status"></p></main></body></html>
+

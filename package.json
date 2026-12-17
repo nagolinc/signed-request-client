@@ -1,0 +1,1 @@
+{"name":"signed-request-client","private":true,"type":"module","scripts":{"build":"esbuild browser.mjs --bundle --platform=browser --format=iife --target=safari17 --outfile=site/client.js --legal-comments=linked","test":"node --test signer.test.mjs"},"dependencies":{"@noble/post-quantum":"0.8.0"},"devDependencies":{"esbuild":"0.28.2"}}
