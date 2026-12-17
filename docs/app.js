@@ -40,7 +40,7 @@ var require_crypto = __commonJS({
   }
 });
 
-// remember-stage/remember-store.mjs
+// remember-store.mjs
 var dbName = "private-app-remember-v1";
 var enc = new TextEncoder();
 var dec = new TextDecoder("utf-8", { fatal: true });
@@ -87,7 +87,7 @@ function canonical(value) {
   return u2.href;
 }
 function valid(r) {
-  return !!r && typeof r.id === "string" && /^[a-f0-9]{48}$/.test(r.id) && typeof r.token === "string" && /^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$/.test(r.token) && Number.isSafeInteger(r.expires) && r.expires > Date.now();
+  return !!r && typeof r.id === "string" && /^[a-f0-9]{48}$/.test(r.id) && typeof r.token === "string" && /^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$/.test(r.token) && (r.expires === null || Number.isSafeInteger(r.expires) && r.expires > Date.now());
 }
 var aad = (endpoint) => enc.encode("Private App Client remember credential v1\0" + endpoint);
 async function storageKey(d, create) {
@@ -150,7 +150,7 @@ async function clear(endpoint) {
   }
 }
 
-// node_modules/@serenity-kit/opaque/esm/index.js
+// ../node_modules/@serenity-kit/opaque/esm/index.js
 function _loadWasmModule(sync, filepath, src, imports) {
   function _instantiateOrCompile(source, imports2, stream) {
     var compileFunc = WebAssembly.compile;
@@ -656,7 +656,7 @@ var client = /* @__PURE__ */ Object.freeze({
 var ready = __wbg_init({ module_or_path: wasmData() }).then(() => {
 });
 
-// node_modules/@hpke/common/esm/src/errors.js
+// ../node_modules/@hpke/common/esm/src/errors.js
 var HpkeError = class extends Error {
   constructor(e) {
     let message;
@@ -694,7 +694,7 @@ var DeriveKeyPairError = class extends HpkeError {
 var NotSupportedError = class extends HpkeError {
 };
 
-// node_modules/@hpke/common/esm/_dnt.shims.js
+// ../node_modules/@hpke/common/esm/_dnt.shims.js
 var dntGlobals = {};
 var dntGlobalThis = createMergeProxy(globalThis, dntGlobals);
 function createMergeProxy(baseObj, extObj) {
@@ -751,7 +751,7 @@ function createMergeProxy(baseObj, extObj) {
   });
 }
 
-// node_modules/@hpke/common/esm/src/algorithm.js
+// ../node_modules/@hpke/common/esm/src/algorithm.js
 async function loadSubtleCrypto() {
   if (dntGlobalThis !== void 0 && globalThis.crypto !== void 0) {
     return globalThis.crypto.subtle;
@@ -780,7 +780,7 @@ var NativeAlgorithm = class {
   }
 };
 
-// node_modules/@hpke/common/esm/src/consts.js
+// ../node_modules/@hpke/common/esm/src/consts.js
 var INPUT_LENGTH_LIMIT = 8192;
 var INFO_LENGTH_LIMIT = 268435456;
 var MINIMUM_PSK_LENGTH = 32;
@@ -789,7 +789,7 @@ var N_0 = 0n;
 var N_1 = 1n;
 var N_2 = 2n;
 
-// node_modules/@hpke/common/esm/src/utils/misc.js
+// ../node_modules/@hpke/common/esm/src/utils/misc.js
 var isCryptoKeyPair = (x) => typeof x === "object" && x !== null && typeof x.privateKey === "object" && typeof x.publicKey === "object";
 function i2Osp(n, w) {
   if (w <= 0) {
@@ -868,7 +868,7 @@ function xor(a, b) {
   return buf;
 }
 
-// node_modules/@hpke/common/esm/src/kdfs/hkdf.js
+// ../node_modules/@hpke/common/esm/src/kdfs/hkdf.js
 var HPKE_VERSION = /* @__PURE__ */ new Uint8Array([
   72,
   80,
@@ -1043,10 +1043,10 @@ var HkdfSha256Native = class extends HkdfNative {
   }
 };
 
-// node_modules/@hpke/common/esm/src/interfaces/dhkemPrimitives.js
+// ../node_modules/@hpke/common/esm/src/interfaces/dhkemPrimitives.js
 var KEM_USAGES = ["deriveBits"];
 
-// node_modules/@hpke/common/esm/src/xCryptoKey.js
+// ../node_modules/@hpke/common/esm/src/xCryptoKey.js
 var XCryptoKey = class {
   constructor(name, key2, type, usages = []) {
     Object.defineProperty(this, "key", {
@@ -1089,10 +1089,10 @@ var XCryptoKey = class {
   }
 };
 
-// node_modules/@hpke/common/esm/src/interfaces/aeadEncryptionContext.js
+// ../node_modules/@hpke/common/esm/src/interfaces/aeadEncryptionContext.js
 var AEAD_USAGES = ["encrypt", "decrypt"];
 
-// node_modules/@hpke/common/esm/src/utils/noble.js
+// ../node_modules/@hpke/common/esm/src/utils/noble.js
 function isBytes(a) {
   return a instanceof Uint8Array || ArrayBuffer.isView(a) && a.constructor.name === "Uint8Array";
 }
@@ -1163,7 +1163,7 @@ function randomBytes(bytesLength = 32) {
   return getCrypto().getRandomValues(new Uint8Array(bytesLength));
 }
 
-// node_modules/@hpke/common/esm/src/curve/modular.js
+// ../node_modules/@hpke/common/esm/src/curve/modular.js
 function mod(a, b) {
   const result = a % b;
   return result >= N_0 ? result : b + result;
@@ -1177,7 +1177,7 @@ function pow2(x, power, modulo) {
   return res;
 }
 
-// node_modules/@hpke/common/esm/src/curve/curve.js
+// ../node_modules/@hpke/common/esm/src/curve/curve.js
 function createKeygen(randomSecretKey, getPublicKey) {
   return function keygen(seed) {
     const secretKey = randomSecretKey(seed);
@@ -1185,7 +1185,7 @@ function createKeygen(randomSecretKey, getPublicKey) {
   };
 }
 
-// node_modules/@hpke/common/esm/src/curve/montgomery.js
+// ../node_modules/@hpke/common/esm/src/curve/montgomery.js
 function cmask(P, swap) {
   return P + swap - (swap >> N_1 << N_1);
 }
@@ -1328,7 +1328,7 @@ function montgomery(curveDef) {
   });
 }
 
-// node_modules/@hpke/common/esm/src/curve/x25519.js
+// ../node_modules/@hpke/common/esm/src/curve/x25519.js
 var _1n = 1n;
 var _2n = 2n;
 var _3n = 3n;
@@ -1373,7 +1373,7 @@ var x25519 = /* @__PURE__ */ (() => {
   });
 })();
 
-// node_modules/@hpke/core/esm/src/aeads/aesGcm.js
+// ../node_modules/@hpke/core/esm/src/aeads/aesGcm.js
 var AesGcmContext = class extends NativeAlgorithm {
   constructor(key2) {
     super();
@@ -1486,7 +1486,7 @@ var Aes256Gcm = class extends Aes128Gcm {
   }
 };
 
-// node_modules/@hpke/core/esm/src/exporterContext.js
+// ../node_modules/@hpke/core/esm/src/exporterContext.js
 var LABEL_SEC = new Uint8Array([115, 101, 99]);
 var ExporterContextImpl = class {
   constructor(kdf, exporterSecret) {
@@ -1538,7 +1538,7 @@ var SenderExporterContextImpl = class extends ExporterContextImpl {
   }
 };
 
-// node_modules/@hpke/core/esm/src/encryptionContext.js
+// ../node_modules/@hpke/core/esm/src/encryptionContext.js
 var EncryptionContextImpl = class extends ExporterContextImpl {
   constructor(kdf, params) {
     super(kdf, params.exporterSecret);
@@ -1567,7 +1567,7 @@ var EncryptionContextImpl = class extends ExporterContextImpl {
   }
 };
 
-// node_modules/@hpke/core/esm/src/mutex.js
+// ../node_modules/@hpke/core/esm/src/mutex.js
 var __classPrivateFieldGet = function(receiver, state, kind, f) {
   if (kind === "a" && !f) throw new TypeError("Private accessor was defined without a getter");
   if (typeof state === "function" ? receiver !== state || !f : !state.has(receiver)) throw new TypeError("Cannot read private member from an object whose class did not declare it");
@@ -1597,7 +1597,7 @@ var Mutex = class {
 };
 _Mutex_locked = /* @__PURE__ */ new WeakMap();
 
-// node_modules/@hpke/core/esm/src/recipientContext.js
+// ../node_modules/@hpke/core/esm/src/recipientContext.js
 var __classPrivateFieldGet2 = function(receiver, state, kind, f) {
   if (kind === "a" && !f) throw new TypeError("Private accessor was defined without a getter");
   if (typeof state === "function" ? receiver !== state || !f : !state.has(receiver)) throw new TypeError("Cannot read private member from an object whose class did not declare it");
@@ -1632,7 +1632,7 @@ var RecipientContextImpl = class extends EncryptionContextImpl {
 };
 _RecipientContextImpl_mutex = /* @__PURE__ */ new WeakMap();
 
-// node_modules/@hpke/core/esm/src/senderContext.js
+// ../node_modules/@hpke/core/esm/src/senderContext.js
 var __classPrivateFieldGet3 = function(receiver, state, kind, f) {
   if (kind === "a" && !f) throw new TypeError("Private accessor was defined without a getter");
   if (typeof state === "function" ? receiver !== state || !f : !state.has(receiver)) throw new TypeError("Cannot read private member from an object whose class did not declare it");
@@ -1674,14 +1674,14 @@ var SenderContextImpl = class extends EncryptionContextImpl {
 };
 _SenderContextImpl_mutex = /* @__PURE__ */ new WeakMap();
 
-// node_modules/@hpke/core/esm/src/utils.js
+// ../node_modules/@hpke/core/esm/src/utils.js
 function checkAuthSupport(kem) {
   if ("auth" in kem && kem.auth === false) {
     throw new NotSupportedError("Auth and AuthPSK modes are not supported by this KEM");
   }
 }
 
-// node_modules/@hpke/core/esm/src/cipherSuiteNative.js
+// ../node_modules/@hpke/core/esm/src/cipherSuiteNative.js
 var LABEL_BASE_NONCE = new Uint8Array([
   98,
   97,
@@ -1949,13 +1949,13 @@ var CipherSuiteNative = class extends NativeAlgorithm {
   }
 };
 
-// node_modules/@hpke/core/esm/src/native.js
+// ../node_modules/@hpke/core/esm/src/native.js
 var CipherSuite = class extends CipherSuiteNative {
 };
 var HkdfSha256 = class extends HkdfSha256Native {
 };
 
-// node_modules/mlkem/esm/src/errors.js
+// ../node_modules/mlkem/esm/src/errors.js
 var MlKemError = class extends Error {
   constructor(e) {
     let message;
@@ -1971,7 +1971,7 @@ var MlKemError = class extends Error {
   }
 };
 
-// node_modules/mlkem/esm/src/consts.js
+// ../node_modules/mlkem/esm/src/consts.js
 var N = 256;
 var Q = 3329;
 var Q_INV = 62209;
@@ -2236,7 +2236,7 @@ var NTT_ZETAS_INV = [
   1441
 ];
 
-// node_modules/mlkem/esm/src/sha3/_u64.js
+// ../node_modules/mlkem/esm/src/sha3/_u64.js
 var U32_MASK64 = 0xffffffffn;
 var _32n = 32n;
 function fromBig(n, le = false) {
@@ -2263,7 +2263,7 @@ var rotlSL = (h, l, s2) => l << s2 | h >>> 32 - s2;
 var rotlBH = (h, l, s2) => l << s2 - 32 | h >>> 64 - s2;
 var rotlBL = (h, l, s2) => h << s2 - 32 | l >>> 64 - s2;
 
-// node_modules/mlkem/esm/src/sha3/utils.js
+// ../node_modules/mlkem/esm/src/sha3/utils.js
 function isBytes2(a) {
   return a instanceof Uint8Array || ArrayBuffer.isView(a) && a.constructor.name === "Uint8Array";
 }
@@ -2343,7 +2343,7 @@ var oidNist = (suffix) => ({
   ])
 });
 
-// node_modules/mlkem/esm/src/sha3/sha3.js
+// ../node_modules/mlkem/esm/src/sha3/sha3.js
 var _0n = 0n;
 var _1n2 = 1n;
 var _2n2 = 2n;
@@ -2822,7 +2822,7 @@ var sha3_256 = /* @__PURE__ */ genKeccak(
 var genShake = (suffix, blockLen, outputLen, info = {}) => createHasher((opts = {}) => new Keccak(blockLen, suffix, opts.dkLen === void 0 ? outputLen : opts.dkLen, true), info);
 var shake256 = /* @__PURE__ */ genShake(31, 136, 32, /* @__PURE__ */ oidNist(12));
 
-// node_modules/mlkem/esm/_dnt.shims.js
+// ../node_modules/mlkem/esm/_dnt.shims.js
 var dntGlobals2 = {};
 var dntGlobalThis2 = createMergeProxy2(globalThis, dntGlobals2);
 function createMergeProxy2(baseObj, extObj) {
@@ -2879,7 +2879,7 @@ function createMergeProxy2(baseObj, extObj) {
   });
 }
 
-// node_modules/mlkem/esm/src/utils.js
+// ../node_modules/mlkem/esm/src/utils.js
 function byte(n) {
   return n & 255;
 }
@@ -2929,7 +2929,7 @@ function byteopsLoad32(x, o = 0) {
   return (x[o] | x[o + 1] << 8 | x[o + 2] << 16 | x[o + 3] << 24) >>> 0;
 }
 
-// node_modules/mlkem/esm/src/mlKemBase.js
+// ../node_modules/mlkem/esm/src/mlKemBase.js
 var INV_2_28 = 1 / 268435456;
 var INV_2_32 = 1 / 4294967296;
 var MlKemBase = class {
@@ -3800,7 +3800,7 @@ function nttInverse(r) {
   return r;
 }
 
-// node_modules/mlkem/esm/src/mlKem768.js
+// ../node_modules/mlkem/esm/src/mlKem768.js
 var MlKem768 = class extends MlKemBase {
   constructor() {
     super();
@@ -3911,11 +3911,11 @@ var MlKem768 = class extends MlKemBase {
   }
 };
 
-// node_modules/mlkem/esm/src/mlKem1024Base.js
+// ../node_modules/mlkem/esm/src/mlKem1024Base.js
 var INV_2_27 = 1 / 134217728;
 var INV_2_31 = 1 / 2147483648;
 
-// node_modules/@hpke/hybridkem-x-wing/esm/src/xWing.js
+// ../node_modules/@hpke/hybridkem-x-wing/esm/src/xWing.js
 var ALG_NAME = "X-Wing";
 var XWING_LABEL = new Uint8Array([92, 46, 47, 47, 94, 92]);
 function combiner(ssM, ssX, ctX, pkX) {
@@ -4313,7 +4313,7 @@ var XWing = class {
   }
 };
 
-// remember-stage/wire.mjs
+// wire.mjs
 var suite = new CipherSuite({ kem: new XWing(), kdf: new HkdfSha256(), aead: new Aes256Gcm() });
 if (suite.kem.id !== 25722) throw Error("Unexpected hybrid suite");
 var u = (s2) => new TextEncoder().encode(s2);
@@ -4342,7 +4342,7 @@ var prefix = u("Private App Guard request v1\0");
 var device = new Uint8Array(32).fill(7);
 var service = new Uint8Array(32).fill(6);
 
-// remember-stage/enroll.mjs
+// enroll.mjs
 var enrollInfo = u("Private browser setup X-Wing stage v1");
 var un = (x) => new TextDecoder("utf-8", { fatal: true }).decode(x);
 function takeSetupLink() {
@@ -4398,7 +4398,7 @@ async function enroll(invite2, password) {
   if (!await check(k, raw(done.proof), "setup accepted", id, ek, ct)) throw Error("Setup receipt failed");
 }
 
-// node_modules/@noble/hashes/utils.js
+// ../node_modules/@noble/hashes/utils.js
 function isBytes3(a) {
   return a instanceof Uint8Array || ArrayBuffer.isView(a) && a.constructor.name === "Uint8Array" && "BYTES_PER_ELEMENT" in a && a.BYTES_PER_ELEMENT === 1;
 }
@@ -4497,7 +4497,7 @@ function randomBytes2(bytesLength = 32) {
   return cr.getRandomValues(new Uint8Array(bytesLength));
 }
 
-// node_modules/@noble/hashes/sha3.js
+// ../node_modules/@noble/hashes/sha3.js
 var SHA3_IOTA = /* @__PURE__ */ (() => {
   const t = new Int32Array(48);
   for (let round = 0, R = 1; round < 24; round++) {
@@ -5043,7 +5043,7 @@ function keccakP2(s2, rounds = 24) {
   keccakP1600(_i32(s2), rounds);
 }
 
-// node_modules/@noble/post-quantum/utils.js
+// ../node_modules/@noble/post-quantum/utils.js
 var abytesDoc = abytes3;
 var randomBytes3 = randomBytes2;
 function aobject(value, title = "object") {
@@ -5177,7 +5177,7 @@ function getMessagePrehash(hash2, msg, ctx = EMPTY2) {
   return concatBytes(new Uint8Array([1, ctx.length]), ctx, oid, hashed);
 }
 
-// node_modules/@noble/post-quantum/ml-dsa.js
+// ../node_modules/@noble/post-quantum/ml-dsa.js
 var INTERNAL_SIG_OPT_KEYS = /* @__PURE__ */ Object.freeze([
   "extraEntropy",
   "externalMu"
@@ -6243,7 +6243,7 @@ var ml_dsa44 = /* @__PURE__ */ (() => getDilithium({
   securityLevel: 128
 }))();
 
-// remember-stage/client.mjs
+// client.mjs
 function target(endpoint) {
   const url = new URL(endpoint);
   const local2 = ["127.0.0.1", "localhost", "[::1]"].includes(url.hostname) && ["127.0.0.1", "localhost", "[::1]"].includes(location.hostname);
@@ -6309,7 +6309,7 @@ async function connect(endpoint, password, { deviceId } = {}) {
           const tx = await suite.createSenderContext({ recipientPublicKey: await suite.kem.deserializePublicKey(pcPub), info: u("private app remembered device enrollment v1") });
           const enc3 = new Uint8Array(tx.enc), ct = new Uint8Array(await tx.seal(u(registrationRecord), cat(context, d)));
           const done = await send("/v1/device/finish", { id: s2.id, deviceId: first.id, enc: b64(enc3), ciphertext: b64(ct), tag: b64(await mac(k, "device finish", context, d, enc3, ct)) });
-          if (!Number.isSafeInteger(done.expires) || done.expires <= Date.now() || !await check(k, raw(done.tag), "device finish reply", context, d, u(String(done.expires)))) throw Error("Device enrollment failed");
+          if (done.expires !== null && (!Number.isSafeInteger(done.expires) || done.expires <= Date.now()) || !await check(k, raw(done.tag), "device finish reply", context, d, u(String(done.expires)))) throw Error("Device enrollment failed");
           return { id: first.id, token, expires: done.expires };
         } finally {
           pending = false;
@@ -6363,7 +6363,7 @@ async function connect(endpoint, password, { deviceId } = {}) {
   }
 }
 
-// remember-stage/ui/app.mjs
+// ui/app.mjs
 var $ = (id) => document.getElementById(id);
 var say = (t) => {
   $("status").textContent = t;
