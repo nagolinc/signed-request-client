@@ -26,7 +26,7 @@ window.addEventListener('message',e=>{
   if(r?.ready===true){viewer.hidden=false;$('login').hidden=true;say('Connected.');viewer.src=base.href;return;}
   if(r?.busy===true){stop();say('Close the other private app tab and reconnect.');return;}
   if(!Number.isSafeInteger(r?.id))return;
-  if(pending>=24||!methods.has(r.method)||typeof r.path!=='string'||r.path.length>2048||!r.path.startsWith('/')||r.path.startsWith('//')||r.path.includes(String.fromCharCode(92))||(r.body!==undefined&&(!(r.body instanceof Uint8Array)||r.body.length>1048576))){
+  if(pending>=24||!methods.has(r.method)||typeof r.path!=='string'||r.path.length>2048||!r.path.startsWith('/')||r.path.startsWith('//')||r.path.startsWith('/__transport/')||r.path.includes(String.fromCharCode(92))||(r.body!==undefined&&(!(r.body instanceof Uint8Array)||r.body.length>1048576))){
    answer({id:r.id,status:400,headers:{},body:new Uint8Array()});return;
   }
   pending++;
@@ -44,6 +44,20 @@ window.addEventListener('message',e=>{
  };
  viewer.contentWindow.postMessage({type:'open-private-app'},location.origin,[channel.port2]);
 });
+async function openNativeSession(active){
+ const response=await active.exchange({method:'POST',path:'/__transport/native-session'});
+ if(response.status===404)return false;
+ if(response.status!==200||response.body.byteLength>4096)throw Error('Could not open the authenticated session');
+ const grant=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(response.body));
+ const origin=new URL(grant.origin);
+ if(grant.version!==1||origin.protocol!=='https:'||origin.origin!==grant.origin||origin.username||origin.password||
+    !/^[a-f0-9]{64}$/.test(grant.ticket)||!Number.isSafeInteger(grant.expires)||grant.expires<=Date.now())
+   throw Error('Invalid session handoff');
+ const launch=new URL('/__private/session',origin);
+ launch.hash=grant.ticket;
+ location.assign(launch.href);
+ return true;
+}
 async function start(target,password,resume){
  if(current)return;
  const task=new AbortController();current=task;$('lock').hidden=false;say('Connecting…');
@@ -60,6 +74,8 @@ async function start(target,password,resume){
     catch(e){await s.revokeDevice(record.id).catch(()=>{});throw e;}
    }catch{if(!task.signal.aborted)say('Connected, but this browser could not be remembered.');}
   }
+  task.signal.throwIfAborted();
+  if(await openNativeSession(s))return;
   task.signal.throwIfAborted();
   viewer.src=launch.href;
   const remembered=await load(target);
