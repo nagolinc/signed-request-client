@@ -60,6 +60,7 @@ async function openNativeSession(active){
 }
 async function start(target,password,resume){
  if(current)return;
+ let stage='sign-in';
  const task=new AbortController();current=task;$('lock').hidden=false;say('Connecting…');
  try{
   if(invite){await enroll(invite,password);invite=undefined;$('url').readOnly=false;}
@@ -75,12 +76,21 @@ async function start(target,password,resume){
    }catch{if(!task.signal.aborted)say('Connected, but this browser could not be remembered.');}
   }
   task.signal.throwIfAborted();
+  stage='handoff';
   if(await openNativeSession(s))return;
   task.signal.throwIfAborted();
   viewer.src=launch.href;
   const remembered=await load(target);
   if(!task.signal.aborted)$('forget').hidden=!remembered;
- }catch{if(!task.signal.aborted){stop();say('Connection failed. Check your credentials and try again.');}}
+ }catch(e){
+  if(task.signal.aborted)return;
+  stop();
+  if(stage==='handoff')say('Signed in, but the app session did not open. (Handoff.)');
+  else if(e?.message==='Incorrect password or invalid server'){
+   say(resume?'Saved sign-in was not accepted. Use your passphrase to sign in here. (Saved sign-in.)':'The secure sign-in reply could not be verified. (Sign-in verification.)');
+  }else if(e?.name==='TypeError'||e?.name==='TimeoutError')say('No usable reply from the gateway. (Connection.)');
+  else say('The secure sign-in could not finish. (Sign-in setup.)');
+ }
 }
 $('login').onsubmit=e=>{
  e.preventDefault();const pass=$('pass').value;$('pass').value='';
