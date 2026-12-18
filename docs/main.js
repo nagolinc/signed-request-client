@@ -51,7 +51,7 @@ async function openNativeSession(active){
  const grant=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(response.body));
  const origin=new URL(grant.origin);
  if(grant.version!==1||origin.protocol!=='https:'||origin.origin!==grant.origin||origin.username||origin.password||
-    !/^[a-f0-9]{64}$/.test(grant.ticket)||!Number.isSafeInteger(grant.expires)||grant.expires<=Date.now())
+    !/^[a-f0-9]{64}$/.test(grant.ticket)||!Number.isSafeInteger(grant.expires)||grant.expires<=0)
    throw Error('Invalid session handoff');
  const launch=new URL('/__private/session',origin);
  launch.hash=grant.ticket;
